@@ -678,6 +678,35 @@ textarea:focus-visible {
   font-weight: 650;
 }
 
+/* Menu cards: the action button is the only control; its ::after covers the card. */
+.product-card--interactive {
+  position: relative;
+}
+
+.product-card-trigger {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.product-card-trigger::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.product-card-trigger:focus-visible {
+  outline: none;
+}
+
+.product-card--interactive:has(.product-card-trigger:focus-visible) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
 .menu-toolbar {
   display: flex;
   flex-wrap: wrap;

@@ -49,21 +49,24 @@ export function MenuCatalog() {
 
       <section className="product-grid" aria-label={`${selectedCategory} bakery products`}>
         {visibleProducts.map((product, index) => (
-          <ProductDialog key={`${selectedCategory}-${product.id}`} product={product}>
-            <button className="product-card menu-product-enter" style={{ "--card-delay": `${Math.min(index, 5) * 45}ms` } as CSSProperties} type="button" aria-label={`View ${product.name} details`}>
-              <div className="product-card-image">
-                <Image src={product.image} alt="" fill priority={index === 0} sizes="(max-width: 700px) 90vw, (max-width: 1100px) 45vw, 30vw" />
-              </div>
-              <div className="product-card-body">
-                <p className="product-card-category">{product.category}</p>
-                <h2 className="product-card-name">{product.name}</h2>
-                <span className="product-card-price">{formatPeso(product.price)}</span>
-                <span className="product-card-unit">{product.unit}</span>
-                <p className="product-card-description">{product.description}</p>
-                <span className="product-card-action">Choose this treat <span aria-hidden="true">↗</span></span>
-              </div>
-            </button>
-          </ProductDialog>
+          <article key={`${selectedCategory}-${product.id}`} className="product-card product-card--interactive menu-product-enter" style={{ "--card-delay": `${Math.min(index, 5) * 45}ms` } as CSSProperties}>
+            <div className="product-card-image">
+              <Image src={product.image} alt="" fill priority={index === 0} sizes="(max-width: 700px) 90vw, (max-width: 1100px) 45vw, 30vw" />
+            </div>
+            <div className="product-card-body">
+              <p className="product-card-category">{product.category}</p>
+              <h2 className="product-card-name">{product.name}</h2>
+              <span className="product-card-price">{formatPeso(product.price)}</span>
+              <span className="product-card-unit">{product.unit}</span>
+              <p className="product-card-description">{product.description}</p>
+              <ProductDialog product={product}>
+                {/* Stretched over the whole card via ::after, so the card stays one click target. */}
+                <button className="product-card-action product-card-trigger" type="button">
+                  Choose this treat<span className="sr-only">: view {product.name} details</span> <span aria-hidden="true">↗</span>
+                </button>
+              </ProductDialog>
+            </div>
+          </article>
         ))}
       </section>
       <p className="menu-demo-note">

@@ -34,8 +34,8 @@ function FeaturedProduct({ product }: { product: Product }) {
         <p className="product-card-description">{product.description}</p>
         <div className="product-card-action">
           <ProductDialog product={product}>
-            <button className="text-link" type="button" aria-label={`View ${product.name}`}>
-              View this bake <span aria-hidden="true">↗</span>
+            <button className="text-link" type="button">
+              View this bake<span className="sr-only">: {product.name}</span> <span aria-hidden="true">↗</span>
             </button>
           </ProductDialog>
         </div>

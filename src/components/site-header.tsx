@@ -34,7 +34,7 @@ function OrderLabel({ mobile = false }: { mobile?: boolean }) {
   return (
     <>
       <ShoppingBag size={18} strokeWidth={1.5} aria-hidden="true" />
-      <span>{mobile ? "Order" : "Your order"}</span>
+      <span>{mobile ? "Order" : "Your order"}</span>{" "}
       <span
         key={shownCount}
         ref={countRef}
@@ -62,8 +62,8 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="site-header__inner">
-        <Link className="site-header__brand" href="/" aria-label="Amara Bakery home">
-          <span className="brand-wordmark">Amara<span className="brand-subtitle">Bakery</span></span>
+        <Link className="site-header__brand" href="/">
+          <span className="brand-wordmark">Amara{" "}<span className="brand-subtitle">Bakery</span></span>
         </Link>
 
         <div className="site-header__desktop">
